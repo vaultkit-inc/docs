@@ -1,0 +1,33 @@
+# The docs sidebar. Mirrors the sections on index.md; keep the two in step.
+- title: Start here
+  items:
+    - title: Overview
+      url: /overview.html
+    - title: Deployment Guide
+      url: /deployment.html
+    - title: Upgrading to vkit 2.0.0
+      url: /upgrading_vkit_2.html
+    - title: Your First Agent Query
+      url: /first_agent_query.html
+    - title: Set Up with a Coding Agent
+      url: /agent_setup.html
+- title: Concepts
+  items:
+    - title: Policy Guide
+      url: /policy_guide.html
+    - title: Policy Packs
+      url: /pack_system.html
+    - title: Approvals and Grants
+      url: /approvals_and_grants.html
+    - title: Schema Discovery
+      url: /schema_discovery.html
+    - title: Setup Sessions
+      url: /setup_sessions.html
+    - title: AQL Specification
+      url: /aql_specification.html
+- title: Reference
+  items:
+    - title: CLI (vkit)
+      url: /cli.html
+    - title: MCP Usage Guide
+      url: /mcp_usage.html
