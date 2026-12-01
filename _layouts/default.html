@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+{%- comment -%}
+  Replaces the Primer theme's default layout so the docs look like vaultkit.io.
+  Colours, type and spacing come from the landing page's app/tokens.css; see
+  assets/css/style.scss. setup.md.txt sets layout: null and never uses this.
+{%- endcomment -%}
+<html lang="{{ site.lang | default: 'en-US' }}">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f2ec">
+{% seo %}
+    <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap">
+    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <div class="frame">
+      <header class="site-header">
+        <div class="site-header__brand">
+          <a href="https://www.vaultkit.io" class="logo" aria-label="VaultKit home, vaultkit.io">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 64 64" fill="none">
+              <path d="M10 11 L32 53 L54 11" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M22 11 L32 31 L42 11" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>VaultKit</span>
+          </a>
+          <span class="site-header__badge">docs</span>
+        </div>
+        <nav aria-label="Main" class="site-header__nav">
+          <a href="https://www.vaultkit.io">vaultkit.io</a>
+          <a href="{{ '/' | relative_url }}"{% if page.url == '/' or page.url == '/index.html' %} aria-current="page"{% endif %}>docs</a>
+          <a href="https://github.com/vaultkit-inc/vaultkitcli">github</a>
+          <a href="https://www.vaultkit.io/#partner" class="site-header__cta">design partners →</a>
+        </nav>
+      </header>
+
+      <div class="docs">
+        <div class="docs-sidebar">
+          <nav aria-label="Documentation" class="docs-nav docs-nav--sidebar">
+            {% include docs-nav.html %}
+          </nav>
+        </div>
+
+        <main id="content" class="docs-main">
+          <details class="docs-nav docs-nav--disclosure">
+            <summary>All docs pages</summary>
+            <nav aria-label="Documentation">
+              {% include docs-nav.html %}
+            </nav>
+          </details>
+
+          <article class="prose">
+{{ content }}
+          </article>
+        </main>
+      </div>
+
+      <footer class="site-footer">
+        <p class="site-footer__license">
+          The <a href="https://github.com/vaultkit-inc/vaultkitcli">CLI</a> and
+          <a href="https://github.com/vaultkit-inc/vaultkit-sdk-python">Python SDK</a>
+          are MIT licensed. The control plane is free during the alpha.
+        </p>
+        <p>vaultkit · <a href="mailto:founders@vaultkit.io">founders@vaultkit.io</a></p>
+        <nav aria-label="Footer" class="site-footer__nav">
+          <a href="https://www.vaultkit.io">vaultkit.io</a>
+          <a href="{{ '/' | relative_url }}">docs</a>
+          <a href="https://github.com/vaultkit-inc/vaultkitcli">github</a>
+          <a href="https://github.com/vaultkit-inc/docs/blob/main/{{ page.path }}">edit this page</a>
+        </nav>
+      </footer>
+    </div>
+
+    <script>
+      // Code blocks: a bar with the language and a copy button. Without
+      // JavaScript the blocks still render; there's just no button.
+      (function () {
+        var blocks = document.querySelectorAll(".prose pre");
+        Array.prototype.forEach.call(blocks, function (pre) {
+          var host = pre.closest(".highlighter-rouge") || pre;
+          var match = (host.className + " " + (pre.querySelector("code") || pre).className).match(/language-([\w-]+)/);
+          var lang = match && ["plaintext", "text"].indexOf(match[1]) === -1 ? match[1] : "";
+
+          var wrap = document.createElement("div");
+          wrap.className = "code";
+          host.parentNode.insertBefore(wrap, host);
+
+          var bar = document.createElement("div");
+          bar.className = "code__bar";
+          var label = document.createElement("span");
+          label.textContent = lang;
+          bar.appendChild(label);
+
+          if (navigator.clipboard) {
+            var button = document.createElement("button");
+            button.type = "button";
+            button.className = "code__copy";
+            button.setAttribute("aria-label", "Copy code" + (lang ? " (" + lang + ")" : ""));
+            var text = document.createElement("span");
+            text.setAttribute("aria-live", "polite");
+            text.textContent = "copy";
+            button.appendChild(text);
+            var timer;
+            button.addEventListener("click", function () {
+              navigator.clipboard.writeText(pre.innerText.replace(/\n$/, "")).then(function () {
+                text.textContent = "copied";
+                clearTimeout(timer);
+                timer = setTimeout(function () { text.textContent = "copy"; }, 2000);
+              }, function () {});
+            });
+            bar.appendChild(button);
+          }
+
+          wrap.appendChild(bar);
+          wrap.appendChild(host);
+          // Long lines scroll inside the block; make it reachable by keyboard.
+          pre.setAttribute("tabindex", "0");
+        });
+
+        // Heading links, as the old theme had: a "#" after each heading with an id.
+        Array.prototype.forEach.call(document.querySelectorAll(".prose h2[id], .prose h3[id], .prose h4[id]"), function (h) {
+          var a = document.createElement("a");
+          a.className = "heading-anchor";
+          a.href = "#" + h.id;
+          a.setAttribute("aria-label", "Link to this section: " + h.textContent);
+          a.textContent = "#";
+          h.appendChild(a);
+        });
+
+        // Wide tables scroll sideways inside their own box on narrow screens.
+        Array.prototype.forEach.call(document.querySelectorAll(".prose table"), function (table) {
+          var box = document.createElement("div");
+          box.className = "table-scroll";
+          box.setAttribute("tabindex", "0");
+          box.setAttribute("role", "region");
+          box.setAttribute("aria-label", "Table");
+          table.parentNode.insertBefore(box, table);
+          // Key/value tables are written with an empty header row; hide it.
+          var head = table.querySelector("thead");
+          if (head && !head.textContent.trim()) head.hidden = true;
+          box.appendChild(table);
+        });
+      })();
+    </script>
+  </body>
+</html>

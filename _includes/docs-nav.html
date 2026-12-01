@@ -1,0 +1,11 @@
+<ul class="docs-nav__list">
+  <li><a href="{{ '/' | relative_url }}"{% if page.url == '/' or page.url == '/index.html' %} aria-current="page"{% endif %}>Docs home</a></li>
+</ul>
+{% for section in site.data.nav %}
+<p class="docs-nav__marker">§{{ forloop.index }} · {{ section.title }}</p>
+<ul class="docs-nav__list">
+  {% for item in section.items %}
+  <li><a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+  {% endfor %}
+</ul>
+{% endfor %}
